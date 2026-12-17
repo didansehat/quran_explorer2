@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'tafsir_page.dart';
 import '../models/detail_surah.dart';
 import '../models/surah.dart';
 import '../services/quran_service.dart';
@@ -38,6 +38,23 @@ class _DetailSuratPageState extends State<DetailSuratPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.surah.namaLatin),
+        actions: [
+          IconButton(
+            tooltip: 'Lihat Tafsir',
+            icon: const Icon(Icons.menu_book_outlined),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => TafsirPage(
+                    nomorSurat: widget.surah.nomor,
+                    namaLatin: widget.surah.namaLatin,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: FutureBuilder<DetailSurat>(
         future: _futureDetail,
